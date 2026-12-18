@@ -4,7 +4,7 @@ if [[ -z "$1" ]]; then
 echo "Tremendo bot tienes que agregar un archivo"
 exit 1
 fi
-ext="${program#*.}"
+ext="${program##*.}"
 if [ $ext == "cpp" ]; then
 echo "Script en c++"
 g++ $1 -o r && ./r < in.txt > out.txt
