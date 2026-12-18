@@ -1,34 +1,58 @@
-\documentclass[a4paper,10pt]{article}
+\documentclass[letterpaper,10pt,landscape]{article}
 
 \usepackage[english]{babel}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-
-\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage[letterpaper,landscape,margin=0.8cm,top=1.3cm,bottom=0.9cm,headsep=0.25cm]{geometry}
 
 \usepackage{amsmath}
 \usepackage{xcolor}
-\usepackage{graphicx}
-\usepackage{hyperref}
+\usepackage{multicol}
 \usepackage{fancyhdr}
 \usepackage{listings}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
 
-\definecolor{verde}{rgb}{0.25,0.5,0.35}
+% --- Compact section headings ---
+\titleformat{\section}{\normalsize\bfseries\sffamily}{\thesection}{0.5em}{}[\vspace{-0.6ex}\titlerule]
+\titlespacing*{\section}{0pt}{1.2ex}{0.8ex}
+\titleformat{\subsection}{\small\bfseries\sffamily}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.9ex}{0.3ex}
+\setlength{\columnsep}{0.5cm}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\parindent}{0pt}
 
+% --- Code style: readable in black-and-white print ---
+\definecolor{kw}{RGB}{0,0,140}
+\definecolor{cm}{RGB}{110,110,110}
+\definecolor{str}{RGB}{150,30,30}
 \lstdefinestyle{cpstyle}{
     language=C++,
-    basicstyle=\ttfamily\scriptsize,
-    keywordstyle=\color{purple},
-    commentstyle=\color{green},
-    stringstyle=\color{red},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{kw}\bfseries,
+    commentstyle=\color{cm}\itshape,
+    stringstyle=\color{str},
     breaklines=true,
-    numbers=left,
-    frame=single,
+    breakatwhitespace=false,
+    postbreak=\mbox{\textcolor{cm}{$\hookrightarrow$}\space},
+    columns=fullflexible,
+    keepspaces=true,
+    tabsize=2,
+    numbers=none,
+    frame=tb,
+    framerule=0.3pt,
+    aboveskip=2pt,
+    belowskip=2pt,
     showstringspaces=false
 }
-
 \lstset{style=cpstyle}
 
+% --- Header: team name left, section right, page number ---
 \pagestyle{fancy}
 \fancyhf{}
-\cfoot{\thepage}
+\fancyhead[L]{\sffamily\bfseries\small TeambookICPC}
+
+\fancyhead[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ #1}{}}
