@@ -1,0 +1,44 @@
+\section{Geometría: fórmulas}
+
+\subsection{Rectas y segmentos}
+Producto cruz: $a\times b = a_xb_y-a_yb_x$. Producto punto: $a\cdot b=a_xb_x+a_yb_y$.\\
+\textbf{Orientación} de $A,B,C$: $o=(B-A)\times(C-A)$; $o>0$ antihorario, $o<0$ horario, $o=0$ colineales.
+
+\textbf{Distancia de $P$ a la recta $AB$:}
+\[ d=\frac{|(B-A)\times(P-A)|}{|B-A|} \]
+\textbf{Proyección de $P$ sobre $AB$:} $\;t=\dfrac{(P-A)\cdot(B-A)}{|B-A|^2}$, $\;H=A+t(B-A)$.\\
+\textbf{Distancia de $P$ al segmento $AB$:} si $t<0$ es $|P-A|$, si $t>1$ es $|P-B|$, si no es $|P-H|$.\\
+\textbf{Distancia entre segmentos} (que no se cruzan): mínimo de las 4 distancias punto--segmento.
+
+\textbf{Intersección de rectas} $P+t\,r$ y $Q+u\,s$:
+\[ t=\frac{(Q-P)\times s}{r\times s},\qquad X=P+t\,r \]
+Si $r\times s=0$ son paralelas (colineales si además $(Q-P)\times r=0$).
+Para segmentos ($r=B-A$, $s=D-C$): se cortan si $0\le t\le1$ y $0\le u\le1$, con $u=\dfrac{(Q-P)\times r}{r\times s}$.
+
+\textbf{Test de cruce de segmentos} $AB$ y $CD$: se cortan si
+$\operatorname{sgn}(o(A,B,C))\ne\operatorname{sgn}(o(A,B,D))$ y
+$\operatorname{sgn}(o(C,D,A))\ne\operatorname{sgn}(o(C,D,B))$;
+si alguna $o=0$, revisar si el punto está dentro del rectángulo del otro segmento.
+
+\textbf{Recta por dos puntos} $ax+by+c=0$: $a=y_1-y_2,\ b=x_2-x_1,\ c=-(ax_1+by_1)$.
+Distancia de $(x_0,y_0)$: $\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$.
+
+\subsection{Áreas}
+\textbf{Polígono (shoelace):} $\displaystyle A=\tfrac12\Big|\sum_{i=0}^{n-1}(x_i\,y_{i+1}-x_{i+1}\,y_i)\Big|$ (índices mod $n$).\\
+\textbf{Triángulo:} $A=\tfrac12|(B-A)\times(C-A)|=\tfrac12 ab\sin C$.\\
+\textbf{Círculo:} $A=\pi r^2$. \quad \textbf{Sector} (ángulo $\theta$ rad): $\tfrac12 r^2\theta$. \quad
+\textbf{Elipse:} $A=\pi ab$.\\
+
+\subsection{Intersección recta--círculo}
+Círculo de centro $O$ y radio $r$; recta por $A$ con dirección $v=B-A$.
+Sea $H$ la proyección de $O$ sobre la recta y $d=|O-H|$.
+\begin{itemize}\setlength\itemsep{0pt}
+\item $d>r$: no hay intersección. \quad $d=r$: tangente en $H$.
+\item $d<r$: $\;h=\sqrt{r^2-d^2},\quad X_{1,2}=H\pm h\,\dfrac{v}{|v|}$.
+\end{itemize}
+\textbf{Dos círculos} ($d=|O_1-O_2|$, se cortan si $|r_1-r_2|\le d\le r_1+r_2$):
+$a=\dfrac{d^2+r_1^2-r_2^2}{2d}$, $h=\sqrt{r_1^2-a^2}$,
+$M=O_1+a\dfrac{O_2-O_1}{d}$, $X_{1,2}=M\pm h\dfrac{\operatorname{perp}(O_2-O_1)}{d}$, con $\operatorname{perp}(x,y)=(-y,x)$.
+
+
+

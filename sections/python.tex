@@ -1,0 +1,13 @@
+\section{Python}
+
+\subsection{Datetime, Eval}
+\begin{lstlisting}[language=Python]
+from datetime import date, datetime, timedelta
+d = date(2024, 2, 28) + timedelta(days=1)  # 2024-02-29
+(date(2025,1,1) - date(2024,1,1)).days     # 366
+d.weekday()   # 0=monday...6=sunday
+t = datetime.strptime("18/12/2026","%d/%m/%Y")
+t.strftime("%Y-%m-%d")
+print(eval("2**100 + 3*(4-1)"))
+print(eval(input().replace("^", "**")))
+\end{lstlisting}
